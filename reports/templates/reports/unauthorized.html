@@ -1,0 +1,371 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>PPC Cements | Access Denied</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f4f4f4;
+        }
+        
+        /* Header Styles */
+        .header {
+            background-color: #000000;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-icon img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 1.2rem;
+            margin: 0;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo-text p {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .logout-btn {
+            background-color: #dc2626;
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background-color: #b91c1c;
+            transform: translateY(-1px);
+        }
+        
+        /* Navigation Bar */
+        .nav {
+            background-color: #4b5563;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .nav a {
+            float: left;
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav a:hover {
+            background-color: #374151;
+            color: white;
+        }
+        
+        .container {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Unauthorized Card */
+        .unauthorized-card {
+            background-color: white;
+            padding: 30px 35px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-top: 30px;
+            border-top: 4px solid #dc2626;
+        }
+        
+        .error-icon {
+            font-size: 70px;
+            margin-bottom: 15px;
+        }
+        
+        .error-code {
+            font-size: 60px;
+            font-weight: bold;
+            color: #dc2626;
+            margin-bottom: 15px;
+            font-family: monospace;
+        }
+        
+        h2 {
+            color: #000000;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+        
+        .message {
+            color: #6b7280;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+        
+        .user-info {
+            background-color: #f9fafb;
+            padding: 18px 22px;
+            border-radius: 0;
+            margin-bottom: 28px;
+            text-align: left;
+            border-left: 4px solid #dc2626;
+        }
+        
+        .user-info p {
+            margin: 10px 0;
+            color: #4b5563;
+        }
+        
+        .user-info strong {
+            color: #000000;
+            display: inline-block;
+            width: 120px;
+            font-weight: bold;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 24px;
+            background-color: #dc2626;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .btn:hover {
+            background-color: #b91c1c;
+            transform: translateY(-1px);
+        }
+        
+        .btn-danger {
+            background-color: #4b5563;
+        }
+        
+        .btn-danger:hover {
+            background-color: #374151;
+        }
+        
+        .btn-secondary {
+            background-color: #4b5563;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #374151;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 12px;
+            padding: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .contact-link {
+            color: #dc2626;
+            text-decoration: none;
+        }
+        
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo-container {
+                justify-content: center;
+            }
+            
+            .nav a {
+                float: none;
+                display: block;
+                text-align: center;
+            }
+            
+            .unauthorized-card {
+                padding: 20px;
+                margin: 15px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .user-info strong {
+                width: 100%;
+                display: block;
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Logo -->
+    <div class="header">
+        <div class="logo-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <img src="{% static 'images/logo.svg' %}" alt="PPC Cements Logo" style="height: 40px; width: auto;">
+                </div>
+                <div class="logo-text">
+                    <h1>PPC Cements</h1>
+                    <p>Quality Cement | Safety First</p>
+                </div>
+            </a>
+        </div>
+        <div class="header-actions">
+            {% if user.is_authenticated %}
+                <a href="/logout/" class="logout-btn">Logout</a>
+            {% else %}
+                <a href="/login/" class="logout-btn">Login</a>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Navigation Bar -->
+    <div class="nav">
+        <a href="/">🏠 Home</a>
+        <a href="/reporter/">📝 Report Incident</a>
+        {% if user.is_authenticated %}
+            {% if is_superuser %}
+                <a href="/admin/dashboard/">📊 Dashboard</a>
+                <a href="/admin/supervisors/">👥 Supervisors</a>
+                <a href="/admin/incidents/">📋 Incidents</a>
+            {% elif is_supervisor %}
+                <a href="/admin/incidents/">📋 My Incidents</a>
+            {% endif %}
+        {% endif %}
+        {% if not user.is_authenticated %}
+            <a href="/login/">🔐 Login</a>
+        {% endif %}
+    </div>
+    
+    <div class="container">
+        <div class="unauthorized-card">
+            <div class="error-icon">🔒</div>
+            <div class="error-code">403</div>
+            <h2>Access Denied</h2>
+            
+            <div class="message">
+                <p>You don't have permission to access this page.</p>
+                <p>This area is restricted to authorized personnel only.</p>
+            </div>
+            
+            {% if user.is_authenticated %}
+                <div class="user-info">
+                    <p><strong>Logged in as:</strong> {{ user.username }}</p>
+                    <p><strong>User Type:</strong> 
+                        {% if is_superuser %}
+                            <span style="color: #dc2626; font-weight: bold;">Administrator</span>
+                        {% elif is_supervisor %}
+                            <span style="color: #dc2626; font-weight: bold;">Supervisor</span>
+                        {% else %}
+                            <span style="color: #f59e0b; font-weight: bold;">Reporter</span>
+                        {% endif %}
+                    </p>
+                    <p><strong>Email:</strong> {{ user.email|default:"Not provided" }}</p>
+                    {% if not is_superuser and not is_supervisor %}
+                        <p><strong>Access Level:</strong> Reporter only (Can only submit reports)</p>
+                    {% endif %}
+                    {% if is_supervisor and not is_superuser %}
+                        <p><strong>Access Level:</strong> Supervisor (Can review and approve/disapprove incidents)</p>
+                    {% endif %}
+                    {% if is_superuser %}
+                        <p><strong>Access Level:</strong> Administrator (Full access)</p>
+                    {% endif %}
+                </div>
+            {% endif %}
+            
+            <div class="button-group">
+                {% if user.is_authenticated %}
+                    {% if is_superuser %}
+                        <a href="/admin/dashboard/" class="btn">Go to Dashboard</a>
+                    {% elif is_supervisor %}
+                        <a href="/admin/incidents/" class="btn">Go to Incidents</a>
+                    {% else %}
+                        <a href="/" class="btn">Submit New Report</a>
+                    {% endif %}
+                    <a href="/logout/" class="btn btn-danger">Logout</a>
+                {% else %}
+                    <a href="/login/" class="btn">Login</a>
+                    <a href="/" class="btn btn-secondary">Return to Report Form</a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>If you believe this is an error, please contact your system administrator.</p>
+            <p><a href="mailto:admin@ppc.co.zw" class="contact-link">admin@ppc.co.zw</a></p>
+            <p style="margin-top: 10px;">PPC Cements Zimbabwe | Quality Cement | Safety First</p>
+            <p style="margin-top: 5px;">&copy; 2024 PPC Cements. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

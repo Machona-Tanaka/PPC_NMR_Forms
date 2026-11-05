@@ -1,0 +1,437 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>PPC Cements | Supervisor Review</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f4f4f4;
+        }
+        
+        /* Header Styles */
+        .header {
+            background-color: #000000;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-icon img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 1.2rem;
+            margin: 0;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo-text p {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .logout-btn {
+            background-color: #dc2626;
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background-color: #b91c1c;
+            transform: translateY(-1px);
+        }
+        
+        /* Navigation Bar */
+        .nav {
+            background-color: #4b5563;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .nav a {
+            float: left;
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav a:hover {
+            background-color: #374151;
+            color: white;
+        }
+        
+        .nav a.active {
+            background-color: #dc2626;
+            font-weight: bold;
+        }
+        
+        /* Container Styles */
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            background-color: white;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1, h2 {
+            color: #000000;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #dc2626;
+            padding-bottom: 10px;
+        }
+        
+        .incident-details {
+            background-color: #f9fafb;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #dc2626;
+        }
+        
+        .detail-item {
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        
+        .detail-label {
+            font-weight: bold;
+            color: #4b5563;
+            display: inline-block;
+            min-width: 180px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #4b5563;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+        
+        input[type="text"],
+        input[type="date"],
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e5e7eb;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        button {
+            background-color: #dc2626;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+            flex: 1;
+        }
+        
+        .btn-disapprove {
+            background-color: #4b5563;
+        }
+        
+        .btn-disapprove:hover {
+            background-color: #374151;
+        }
+        
+        button:hover {
+            background-color: #b91c1c;
+            transform: translateY(-1px);
+        }
+        
+        .btn-disapprove:hover {
+            background-color: #374151;
+        }
+        
+        .error {
+            color: #dc2626;
+            margin-bottom: 20px;
+            padding: 12px;
+            background-color: #fee2e2;
+            border-left: 3px solid #dc2626;
+            font-size: 14px;
+        }
+        
+        .status {
+            padding: 4px 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status-approved {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-disapproved {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #dc2626;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo-container {
+                justify-content: center;
+            }
+            
+            .nav a {
+                float: none;
+                display: block;
+                text-align: center;
+            }
+            
+            .container {
+                margin: 15px;
+                padding: 20px;
+            }
+            
+            .detail-label {
+                display: block;
+                margin-bottom: 5px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Logo -->
+    <div class="header">
+        <div class="logo-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <img src="{% static 'images/logo.svg' %}" alt="PPC Cements Logo" style="height: 40px; width: auto;">
+                </div>
+                <div class="logo-text">
+                    <h1>PPC Cements</h1>
+                    <p>Quality Cement | Safety First</p>
+                </div>
+            </a>
+        </div>
+        <div class="header-actions">
+            <a href="/logout/" class="logout-btn">Logout</a>
+        </div>
+    </div>
+    
+    <!-- Navigation Bar -->
+    <div class="nav">
+        <a href="/">🏠 Home</a>
+        <a href="/admin/incidents/" class="active">📋 Incidents</a>
+        {% if is_superuser %}
+            <a href="/admin/dashboard/">📊 Dashboard</a>
+            <a href="/admin/supervisors/">👥 Supervisors</a>
+            <a href="/admin/export/">📎 Export</a>
+        {% endif %}
+    </div>
+    
+    <div class="container">
+        <a href="/admin/incidents/" class="back-link">← Back to Incidents List</a>
+        
+        <h1>Supervisor Review</h1>
+        
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        
+        <!-- Review Form -->
+        <div class="incident-details">
+            <form method="POST">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="supervisor_name">Supervisor Name *</label>
+                    <input type="text" id="supervisor_name" name="supervisor_name" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="date_reviewed">Date Reviewed *</label>
+                    <input type="date" id="date_reviewed" name="date_reviewed" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="comments">Review Comments *</label>
+                    <textarea id="comments" name="comments" required placeholder="Please provide your review comments, recommendations, or required follow-up actions..."></textarea>
+                </div>
+                
+                <div class="button-group">
+                    <button type="submit" name="decision" value="approved">✓ Approve Report</button>
+                    <button type="submit" name="decision" value="disapproved" class="btn-disapprove">✗ Disapprove Report</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Incident Details -->
+        <div class="incident-details">
+            <h2>Incident Details</h2>
+            <div class="detail-item">
+                <span class="detail-label">Report ID:</span> #{{ incident.incident_id }}
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Reporter:</span> {{ reporter.name }}
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Job Title:</span> {{ reporter.job_title }}
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Supervisor:</span> {{ reporter.supervisor.name|default:"Not Assigned" }}
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Date of Near Miss:</span> {{ incident.date_of_near_miss }}
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Time of Near Miss:</span> {{ incident.time_of_near_miss }}
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Location:</span> {{ incident.location }}
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Equipment Involved:</span> {{ incident.equipment_involved|default:"None" }}
+            </div>
+            
+            {% if incident.photo %}
+            <div class="detail-item">
+                <span class="detail-label">Scene Photo:</span><br>
+                <img src="{{ incident.photo.url }}" alt="Incident scene" style="max-width: 100%; max-height: 200px; margin-top: 10px; border: 1px solid #e5e7eb;">
+                {% if incident.photo_caption %}
+                <p style="margin-top: 5px; color: #6b7280; font-size: 12px;">{{ incident.photo_caption }}</p>
+                {% endif %}
+            </div>
+            {% endif %}
+            
+            <div class="detail-item">
+                <span class="detail-label">Description:</span><br>
+                {{ description.description|default:"Not provided"|linebreaks }}
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Immediate Action Taken:</span><br>
+                {{ action.action_taken|default:"Not provided"|linebreaks }}
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Potential Consequences:</span><br>
+                {{ consequences.consequence|default:"Not provided"|linebreaks }}
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Preventive Measures:</span><br>
+                {{ preventive_measure.measure|default:"Not provided"|linebreaks }}
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Current Status:</span>
+                <span class="status status-{{ incident.status }}">
+                    {{ incident.status|upper }}
+                </span>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Set date reviewed to today
+        document.getElementById('date_reviewed').valueAsDate = new Date();
+        
+        // Auto-fill supervisor name if logged in and is a supervisor
+        {% if user.is_authenticated and user.supervisor.name %}
+            document.getElementById('supervisor_name').value = "{{ user.supervisor.name }}";
+        {% endif %}
+    </script>
+</body>
+</html>

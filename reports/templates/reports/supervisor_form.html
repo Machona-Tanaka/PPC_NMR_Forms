@@ -1,0 +1,332 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>PPC Cements | {% if supervisor %}Edit{% else %}Add{% endif %} Supervisor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f4f4f4;
+        }
+        
+        /* Header Styles */
+        .header {
+            background-color: #000000;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-icon img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 1.2rem;
+            margin: 0;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo-text p {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .logout-btn {
+            background-color: #dc2626;
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background-color: #b91c1c;
+            transform: translateY(-1px);
+        }
+        
+        /* Navigation Bar */
+        .nav {
+            background-color: #4b5563;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .nav a {
+            float: left;
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav a:hover {
+            background-color: #374151;
+            color: white;
+        }
+        
+        .nav a.active {
+            background-color: #dc2626;
+            font-weight: bold;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 25px auto;
+            background-color: white;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid #dc2626;
+        }
+        
+        h1 {
+            margin-bottom: 20px;
+            color: #000000;
+            border-bottom: 2px solid #dc2626;
+            padding-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #4b5563;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+        
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e5e7eb;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+        }
+        
+        input:read-only {
+            background-color: #f9fafb;
+            cursor: not-allowed;
+        }
+        
+        small {
+            display: block;
+            margin-top: 5px;
+            color: #6b7280;
+            font-size: 11px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        
+        button {
+            background-color: #dc2626;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+            flex: 1;
+        }
+        
+        button:hover {
+            background-color: #b91c1c;
+            transform: translateY(-1px);
+        }
+        
+        .btn-cancel {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #4b5563;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s;
+            flex: 1;
+            font-weight: bold;
+        }
+        
+        .btn-cancel:hover {
+            background-color: #374151;
+            transform: translateY(-1px);
+        }
+        
+        .error {
+            color: #dc2626;
+            margin-bottom: 20px;
+            padding: 12px;
+            background-color: #fee2e2;
+            border-left: 3px solid #dc2626;
+            font-size: 14px;
+        }
+        
+        .required:after {
+            content: " *";
+            color: #dc2626;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo-container {
+                justify-content: center;
+            }
+            
+            .nav a {
+                float: none;
+                display: block;
+                text-align: center;
+            }
+            
+            .container {
+                margin: 15px;
+                padding: 20px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            button, .btn-cancel {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Logo -->
+    <div class="header">
+        <div class="logo-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <img src="{% static 'images/logo.svg' %}" alt="PPC Cements Logo" style="height: 40px; width: auto;">
+                </div>
+                <div class="logo-text">
+                    <h1>PPC Cements</h1>
+                    <p>Quality Cement | Safety First</p>
+                </div>
+            </a>
+        </div>
+        <div class="header-actions">
+            <a href="/logout/" class="logout-btn">Logout</a>
+        </div>
+    </div>
+    
+    <!-- Navigation Bar -->
+    <div class="nav">
+        <a href="/admin/dashboard/">📊 Dashboard</a>
+        <a href="/admin/supervisors/" class="active">👥 Manage Supervisors</a>
+        <a href="/admin/incidents/">📋 View All Incidents</a>
+    </div>
+    
+    <div class="container">
+        <h1>{% if supervisor %}Edit Supervisor{% else %}Add New Supervisor{% endif %}</h1>
+        
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="username" class="required">Username</label>
+                <input type="text" id="username" name="username" value="{{ supervisor.user.username|default:'' }}" {% if supervisor %}readonly{% endif %} required>
+                {% if supervisor %}<small>Username cannot be changed</small>{% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="password" {% if not supervisor %}class="required"{% endif %}>Password</label>
+                <input type="password" id="password" name="password" {% if not supervisor %}required{% endif %}>
+                {% if supervisor %}<small>Leave blank to keep current password</small>{% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="name" class="required">Full Name</label>
+                <input type="text" id="name" name="name" value="{{ supervisor.name|default:'' }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email" class="required">Email Address</label>
+                <input type="email" id="email" name="email" value="{{ supervisor.email|default:'' }}" required>
+                <small>This email will receive notification alerts</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="text" id="phone" name="phone" value="{{ supervisor.phone|default:'' }}" placeholder="Optional">
+                <small>Contact number for the supervisor</small>
+            </div>
+            
+            <div class="button-group">
+                <button type="submit">{% if supervisor %}Update Supervisor{% else %}Create Supervisor{% endif %}</button>
+                {% if search_query %}
+                    <a href="/admin/supervisors/?search={{ search_query }}" class="btn-cancel">Cancel</a>
+                {% else %}
+                    <a href="/admin/supervisors/" class="btn-cancel">Cancel</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,804 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>PPC Cements | Near Miss Reporting Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f4f4;
+            font-family: Arial, 'Segoe UI', Roboto, sans-serif;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: #000000;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-icon {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 1.2rem;
+            margin: 0;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo-text p {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .header-actions span {
+            font-size: 0.9rem;
+        }
+
+        .logout-btn, .login-btn {
+            background-color: #dc2626;
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover, .login-btn:hover {
+            background-color: #b91c1c;
+            transform: translateY(-1px);
+        }
+
+        /* Navigation Bar */
+        .nav {
+            background-color: #4b5563;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav a {
+            float: left;
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .nav a:hover {
+            background-color: #374151;
+            color: white;
+        }
+
+        .nav a.active {
+            background-color: #dc2626;
+            font-weight: bold;
+        }
+
+        /* No rounded corners - sharp edges */
+        .form-container {
+            max-width: 1100px;
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            border: 1px solid #ddd;
+            border-radius: 0;
+        }
+
+        /* Header area with document metadata */
+        .doc-header {
+            background: #000000;
+            padding: 1.5rem 2rem;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.75rem;
+            border-bottom: 4px solid #dc2626;
+            border-radius: 0;
+        }
+
+        .org-info h2 {
+            font-weight: 600;
+            font-size: 1.5rem;
+            letter-spacing: -0.3px;
+        }
+
+        .org-info p {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 0.25rem;
+        }
+
+        .doc-meta {
+            text-align: right;
+            background: #1f2937;
+            padding: 0.5rem 1rem;
+            font-family: monospace;
+            font-size: 0.8rem;
+            border-radius: 0;
+        }
+
+        .doc-meta span {
+            font-weight: 700;
+            background: #dc2626;
+            color: white;
+            padding: 0.2rem 0.6rem;
+            margin-left: 0.5rem;
+            border-radius: 0;
+        }
+
+        /* main form */
+        form {
+            padding: 2rem 2rem 2.5rem 2rem;
+        }
+
+        .section {
+            background: #f9fafb;
+            border-left: 6px solid #dc2626;
+            margin-bottom: 2rem;
+            padding: 1.2rem 1.8rem;
+            transition: all 0.1s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+            border-radius: 0;
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title span {
+            background: #dc2626;
+            color: white;
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1rem;
+            border-radius: 0;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .form-group.full-width {
+            flex: 1 1 100%;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: #4b5563;
+            margin-bottom: 0.4rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 1px solid #ddd;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background: white;
+            transition: 0.2s;
+            border-radius: 0;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 95px;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 5px;
+        }
+
+        .asterisk {
+            color: #dc2626;
+            font-size: 0.75rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+            border-top: 1px solid #e0e0e0;
+            padding-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            background: #f0f0f0;
+            color: #333;
+            border-radius: 0;
+        }
+
+        .btn-primary {
+            background: #dc2626;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary:hover {
+            background: #b91c1c;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #4b5563;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #374151;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 0.8rem 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            border-left: 4px solid #dc2626;
+            border-radius: 0;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 0.8rem 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            border-left: 4px solid #dc2626;
+            border-radius: 0;
+        }
+
+        @media (max-width: 780px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo-container {
+                justify-content: center;
+            }
+
+            .form-container {
+                margin: 10px;
+            }
+
+            .org-info {
+                font-size: 1.2rem;
+                width: 100%;
+                text-align: center;
+            }
+
+            form {
+                padding: 1rem;
+            }
+            
+            select, input, textarea {
+                font-size: 0.9rem;
+            }
+            
+            select option {
+                font-size: 0.85rem;
+                padding: 8px 12px;
+                background-color: white;
+                color: #333;
+            }
+
+            select option:hover {
+                background-color: #dc2626;
+                color: white;
+            }
+
+            select:focus {
+                outline: none;
+                border-color: #dc2626;
+                box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+            }
+            
+            select option {
+                font-size: 0.8rem !important;
+                padding: 6px 10px !important;
+            }
+                        
+            .section {
+                padding: 1rem;
+            }
+            
+            .doc-header {
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .org-info { 
+                text-align: center;
+                width: 100%;
+            }
+            
+            .doc-meta {
+                text-align: center;
+                width: auto;
+            }
+            
+            .nav a {
+                float: none;
+                display: block;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>    
+    <!-- Header with Logo Image -->
+    <div class="header">
+        <div class="logo-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <img src="{% static 'images/logo.svg' %}" alt="PPC Cements Logo" style="height: 40px; width: auto;">
+                </div>
+                <div class="logo-text">
+                    <h1>PPC Cements</h1>
+                    <p>Quality Cement | Safety First</p>
+                </div>
+            </a>
+        </div>
+        <div class="header-actions">
+            {% if user.is_authenticated %}
+                <span>Welcome, {{ user.username }}</span>
+                <a href="/logout/" class="logout-btn">Logout</a>
+            {% else %}
+                <a href="/login/" class="login-btn">Login</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="nav">
+        <a href="/">🏠 Home</a>
+        <a href="/reporter/" class="active">📝 Report Incident</a>
+        {% if user.is_authenticated %}
+            {% if user.is_superuser %}
+                <a href="/admin/dashboard/">📊 Dashboard</a>
+                <a href="/admin/supervisors/">👥 Supervisors</a>
+                <a href="/admin/incidents/">📋 Incidents</a>
+                <a href="/admin/export/">📎 Export</a>
+            {% elif is_supervisor %}
+                <a href="/admin/incidents/">📋 My Incidents</a>
+            {% endif %}
+        {% endif %}
+    </div>
+
+    <div class="form-container">
+        <div class="doc-header">
+            <div class="org-info">
+                <h2>📋 Near Miss Reporting Form</h2>
+                <p>PPC Cements - Proactive safety culture · Prevent incidents before they happen</p>
+            </div>
+            <div class="doc-meta">
+                <div>📍 PPC Zimbabwe Operations</div>
+                <div>📄 IMS-FM-PPCZ-013 <span>Rev. 1</span></div>
+            </div>
+        </div>
+
+        <form method="POST" id="nearMissForm" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <!-- Success/Error Messages -->
+            <div id="successMsg" class="success-message">
+                ✅ Report submitted successfully!
+            </div>
+            <div id="errorMsg" class="error-message">
+                ❌ Please fill in all required fields.
+            </div>
+
+            <!-- SECTION 1: Reporter details -->
+            <div class="section">
+                <div class="section-title">
+                    <span>1</span> Reporter details
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full name <span class="asterisk">*</span></label>
+                        <input type="text" name="name" id="reporterName" placeholder="e.g., Thulani Sibanda" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Job title <span class="asterisk">*</span></label>
+                        <input type="text" name="job_title" id="jobTitle" placeholder="e.g., Quarry Clerk/LANA" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Select Your Supervisor <span class="asterisk">*</span></label>
+                        <select name="supervisor_id" id="supervisorId" required>
+                            <option value="">-- Select Supervisor --</option>
+                            {% for supervisor in supervisors %}
+                                <option value="{{ supervisor.id }}">{{ supervisor.name }} ({{ supervisor.email }})</option>
+                            {% endfor %}
+                        </select>
+                        <div class="help-text">Please select your immediate supervisor who will review this report</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date of report <span class="asterisk">*</span></label>
+                        <input type="date" name="date_of_report" id="reportDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Time of report <span class="asterisk">*</span></label>
+                        <input type="time" name="time_of_report" id="reportTime" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: Near miss incident details -->
+            <div class="section">
+                <div class="section-title">
+                    <span>2</span> Near miss incident details
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date of near miss <span class="asterisk">*</span></label>
+                        <input type="date" name="date_of_near_miss" id="incidentDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Time of near miss <span class="asterisk">*</span></label>
+                        <input type="time" name="time_of_near_miss" id="incidentTime" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Location (specific area) <span class="asterisk">*</span></label>
+                        <input type="text" name="location" id="location" placeholder="e.g., Zwangendaba, Weigh bridge" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Equipment involved (if any)</label>
+                        <input type="text" name="equipment_involved" id="equipment" placeholder="e.g., Forklift, Dump truck">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: Photo Upload -->
+            <div class="section">
+                <div class="section-title">
+                    <span>📸</span> Scene Photo (Optional)
+                </div>
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label>Upload Photo of the Scene</label>
+                        <input type="file" name="incident_photo" id="incidentPhoto" accept="image/*" style="padding: 8px;">
+                        <div class="help-text">Upload a photo of the location, equipment, or hazard (Max 5MB). Supported formats: JPG, PNG, GIF</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label>Photo Caption (Optional)</label>
+                        <input type="text" name="photo_caption" id="photoCaption" placeholder="e.g., Photo showing the hazard location, damaged equipment, etc.">
+                    </div>
+                </div>
+                <div id="photoPreview" style="display: none; margin-top: 15px;">
+                    <label>Photo Preview:</label>
+                    <img id="previewImage" src="#" alt="Photo preview" style="max-width: 100%; max-height: 200px; border: 1px solid #ddd; margin-top: 10px;">
+                </div>
+            </div>
+
+            <!-- SECTION 4: Description of near miss -->
+            <div class="section">
+                <div class="section-title">
+                    <span>3</span> Description of near miss
+                </div>
+                <div class="form-group full-width">
+                    <label>Please describe what happened, what you observed and how the near miss occurred <span class="asterisk">*</span></label>
+                    <textarea name="description" id="description" rows="4" placeholder="Describe the sequence of events, unsafe conditions, human factors, or equipment failure..." required></textarea>
+                </div>
+            </div>
+
+            <!-- SECTION 5: Immediate action taken -->
+            <div class="section">
+                <div class="section-title">
+                    <span>4</span> Immediate action taken
+                </div>
+                <div class="form-group full-width">
+                    <label>(e.g., stopped work, warned others, secured area) <span class="asterisk">*</span></label>
+                    <textarea name="action_taken" id="immediateAction" rows="3" placeholder="List immediate controls applied on the spot..." required></textarea>
+                </div>
+            </div>
+
+            <!-- SECTION 6: Potential consequences -->
+            <div class="section">
+                <div class="section-title">
+                    <span>5</span> Potential consequences
+                </div>
+                <div class="form-group full-width">
+                    <label>What could have happened if the near miss was not prevented? <span class="asterisk">*</span></label>
+                    <textarea name="consequences" id="potentialConsequences" rows="3" placeholder="Injury type, damage to equipment, environmental impact, etc." required></textarea>
+                </div>
+            </div>
+
+            <!-- SECTION 7: Suggested preventive measures -->
+            <div class="section">
+                <div class="section-title">
+                    <span>6</span> Suggested preventive measures
+                </div>
+                <div class="form-group full-width">
+                    <label>How can this be prevented in the future? <span class="asterisk">*</span></label>
+                    <textarea name="preventive_measure" id="preventiveMeasures" rows="3" placeholder="Engineering controls, training, procedure updates, safety equipment..." required></textarea>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button type="button" class="btn btn-secondary" id="resetBtn">Clear Form</button>
+                <button type="submit" class="btn btn-primary">✅ Submit Near Miss Report</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        (function() {
+            const form = document.getElementById('nearMissForm');
+            const successDiv = document.getElementById('successMsg');
+            const errorDiv = document.getElementById('errorMsg');
+            
+            // Set default dates and times
+            function setDefaultDateTime() {
+                const now = new Date();
+                const reportDate = document.getElementById('reportDate');
+                const incidentDate = document.getElementById('incidentDate');
+                const reportTime = document.getElementById('reportTime');
+                const incidentTime = document.getElementById('incidentTime');
+                
+                if (!reportDate.value) {
+                    const year = now.getFullYear();
+                    const month = String(now.getMonth() + 1).padStart(2, '0');
+                    const day = String(now.getDate()).padStart(2, '0');
+                    reportDate.value = `${year}-${month}-${day}`;
+                }
+                
+                if (!incidentDate.value) {
+                    const year = now.getFullYear();
+                    const month = String(now.getMonth() + 1).padStart(2, '0');
+                    const day = String(now.getDate()).padStart(2, '0');
+                    incidentDate.value = `${year}-${month}-${day}`;
+                }
+                
+                if (!reportTime.value) {
+                    const hours = String(now.getHours()).padStart(2, '0');
+                    const minutes = String(now.getMinutes()).padStart(2, '0');
+                    reportTime.value = `${hours}:${minutes}`;
+                }
+                
+                if (!incidentTime.value) {
+                    const hours = String(now.getHours()).padStart(2, '0');
+                    const minutes = String(now.getMinutes()).padStart(2, '0');
+                    incidentTime.value = `${hours}:${minutes}`;
+                }
+            }
+            
+            function showSuccessMessage() {
+                successDiv.style.display = 'flex';
+                errorDiv.style.display = 'none';
+                setTimeout(() => {
+                    successDiv.style.display = 'none';
+                }, 4000);
+            }
+            
+            function showErrorMessage(message) {
+                errorDiv.innerHTML = `❌ ${message}`;
+                errorDiv.style.display = 'flex';
+                successDiv.style.display = 'none';
+                setTimeout(() => {
+                    errorDiv.style.display = 'none';
+                }, 4000);
+            }
+            
+            function validateForm() {
+                const requiredFields = [
+                    { field: document.getElementById('reporterName'), name: 'Full name' },
+                    { field: document.getElementById('jobTitle'), name: 'Job title' },
+                    { field: document.getElementById('supervisorId'), name: 'Supervisor selection' },
+                    { field: document.getElementById('reportDate'), name: 'Date of report' },
+                    { field: document.getElementById('reportTime'), name: 'Time of report' },
+                    { field: document.getElementById('incidentDate'), name: 'Date of near miss' },
+                    { field: document.getElementById('incidentTime'), name: 'Time of near miss' },
+                    { field: document.getElementById('location'), name: 'Location' },
+                    { field: document.getElementById('description'), name: 'Description' },
+                    { field: document.getElementById('immediateAction'), name: 'Immediate action taken' },
+                    { field: document.getElementById('potentialConsequences'), name: 'Potential consequences' },
+                    { field: document.getElementById('preventiveMeasures'), name: 'Preventive measures' }
+                ];
+                
+                for (let req of requiredFields) {
+                    if (!req.field.value || req.field.value.trim() === "") {
+                        showErrorMessage(`Please fill in: ${req.name}`);
+                        req.field.focus();
+                        return false;
+                    }
+                }
+                
+                const supervisorSelect = document.getElementById('supervisorId');
+                if (!supervisorSelect.value) {
+                    showErrorMessage('Please select your supervisor');
+                    supervisorSelect.focus();
+                    return false;
+                }
+                
+                const description = document.getElementById('description').value.trim();
+                if (description.length < 5) {
+                    showErrorMessage('Please provide a meaningful description (at least 5 characters)');
+                    document.getElementById('description').focus();
+                    return false;
+                }
+                
+                return true;
+            }
+            
+            function resetFormFields() {
+                if (confirm('Are you sure you want to clear all entered data? This cannot be undone.')) {
+                    form.reset();
+                    setDefaultDateTime();
+                    document.getElementById('reporterName').focus();
+                    successDiv.style.display = 'none';
+                    errorDiv.style.display = 'none';
+                }
+            }
+            
+            function onSubmitHandler(e) {
+                if (!validateForm()) {
+                    e.preventDefault();
+                    return false;
+                }
+                showSuccessMessage();
+                return true;
+            }
+            
+            form.addEventListener('submit', onSubmitHandler);
+            
+            const resetBtn = document.getElementById('resetBtn');
+            if (resetBtn) {
+                resetBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    resetFormFields();
+                });
+            }
+            
+            setDefaultDateTime();
+            
+            const contextHint = document.createElement('div');
+            contextHint.style.fontSize = '0.75rem';
+            contextHint.style.marginTop = '-1rem';
+            contextHint.style.marginBottom = '0.8rem';
+            contextHint.style.color = '#dc2626';
+            contextHint.style.background = '#fee2e2';
+            contextHint.style.padding = '0.3rem 1rem';
+            contextHint.style.display = 'inline-block';
+            contextHint.style.borderLeft = '4px solid #dc2626';
+            contextHint.style.borderRadius = '0';
+            contextHint.innerHTML = '📍 PPC Zimbabwe Operations | All reports follow IMS-FM-PPCZ-013 standard';
+            const firstSection = document.querySelector('.section');
+            if (firstSection && firstSection.parentNode) {
+                firstSection.parentNode.insertBefore(contextHint, firstSection);
+            }
+        })();
+    </script>
+
+    <script>
+        // Photo preview functionality
+        const photoInput = document.getElementById('incidentPhoto');
+        const photoPreview = document.getElementById('photoPreview');
+        const previewImage = document.getElementById('previewImage');
+        
+        photoInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImage.src = e.target.result;
+                    photoPreview.style.display = 'block';
+                }
+                reader.readAsDataURL(this.files[0]);
+                
+                const fileSize = this.files[0].size / 1024 / 1024;
+                if (fileSize > 5) {
+                    alert('File size exceeds 5MB. Please choose a smaller image.');
+                    this.value = '';
+                    photoPreview.style.display = 'none';
+                }
+            } else {
+                photoPreview.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

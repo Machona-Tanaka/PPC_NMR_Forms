@@ -1,0 +1,405 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>PPC Cements | Near Miss Reporting System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f4f4;
+            font-family: Arial, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Header Styles — REMAINS FULL SIZE (unchanged, prominent) */
+        .header {
+            background-color: #000000;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.2rem;
+            margin: 0;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo-text p {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .login-btn {
+            background-color: #dc2626;
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .login-btn:hover {
+            background-color: #b91c1c;
+            transform: translateY(-1px);
+        }
+
+        /* Navigation Bar — slightly increased from compact version for better readability */
+        .nav {
+            background-color: #4b5563;
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav a {
+            float: left;
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 12px 18px;
+            text-decoration: none;
+            transition: all 0.25s;
+            font-size: 0.9rem;
+        }
+
+        .nav a:hover {
+            background-color: #374151;
+            color: white;
+        }
+
+        .nav a.active {
+            background-color: #dc2626;
+            font-weight: bold;
+        }
+
+        /* Main container — slightly increased from compact: comfortable breathing room */
+        .landing-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.6rem 2rem;
+            min-height: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        /* Hero Section — balanced size (between original and compact) */
+        .hero-section {
+            text-align: center;
+            margin-bottom: 2.2rem;
+            animation: fadeInUp 0.7s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #000000;
+            margin-bottom: 0.6rem;
+            letter-spacing: -0.3px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+        }
+
+        .doc-ref {
+            display: inline-block;
+            background: #e5e7eb;
+            padding: 0.3rem 0.9rem;
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: #000000;
+            margin-top: 0.6rem;
+            border-radius: 4px;
+        }
+
+        /* Cards Section — comfortable gap, padding, and font sizes (slightly increased) */
+        .cards-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.6rem;
+            margin-bottom: 1.8rem;
+            animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+
+        .card {
+            background: white;
+            padding: 1.6rem 1.2rem;
+            text-align: center;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+            border-radius: 8px;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+            border-color: #dc2626;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            color: #000000;
+            margin-bottom: 0.7rem;
+        }
+
+        .card p {
+            color: #4b5563;
+            line-height: 1.5;
+            margin-bottom: 1.2rem;
+            font-size: 0.85rem;
+        }
+
+        .card-btn {
+            display: inline-block;
+            padding: 0.65rem 1.5rem;
+            background: #dc2626;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            border-radius: 5px;
+        }
+
+        .card-btn:hover {
+            background: #b91c1c;
+            transform: translateY(-1px);
+        }
+
+        /* Footer — slightly larger than compact, still neat */
+        .footer {
+            text-align: center;
+            color: #6b7280;
+            padding: 1.2rem 0.8rem;
+            font-size: 0.75rem;
+            margin-top: 1.2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .footer p {
+            margin: 0.25rem 0;
+        }
+
+        /* Responsive — maintains increased comfort on smaller screens */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+                padding: 12px 16px;
+            }
+
+            .logo-container {
+                justify-content: center;
+            }
+
+            .nav a {
+                float: none;
+                display: block;
+                text-align: center;
+                padding: 10px 14px;
+                font-size: 0.85rem;
+            }
+
+            .landing-container {
+                padding: 1.2rem 1.2rem;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .cards-section {
+                grid-template-columns: 1fr;
+                gap: 1.3rem;
+            }
+            
+            .card {
+                padding: 1.3rem;
+            }
+            
+            .card h2 {
+                font-size: 1.35rem;
+            }
+            
+            .card p {
+                font-size: 0.8rem;
+            }
+            
+            .footer {
+                padding: 1rem;
+                font-size: 0.7rem;
+            }
+        }
+        
+        /* Additional fine-tuning for very small devices */
+        @media (max-width: 480px) {
+            .landing-container {
+                padding: 0.9rem 1rem;
+            }
+            .hero-section {
+                margin-bottom: 1.5rem;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            .doc-ref {
+                font-size: 0.65rem;
+            }
+            .card-icon {
+                font-size: 2.5rem;
+            }
+            .card h2 {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Logo — unchanged full size and prominence -->
+    <div class="header">
+        <div class="logo-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <img src="{% static '/images/logo.svg' %}" alt="PPC Cements Logo" style="height: 40px;">
+                </div>
+                <div class="logo-text">
+                    <h1>PPC Cements</h1>
+                    <p>Quality Cement | Safety First</p>
+                </div>
+            </a>
+        </div>
+        <div class="header-actions">
+            <a href="/login/" class="login-btn">Login</a>
+        </div>
+    </div>
+
+    <!-- Navigation Bar — slightly increased for better readability -->
+    <div class="nav">
+        <a href="/" class="active">🏠 Home</a>
+        <a href="/reporter/">📝 Report Incident</a>
+    </div>
+
+    <div class="landing-container">
+        <!-- Hero Section — comfortable size -->
+        <div class="hero-section">
+            <h1>Near Miss Reporting System</h1>
+            <div class="subtitle">Proactive Safety Culture · Prevent Incidents Before They Happen</div>
+            <div class="doc-ref">📄 IMS-FM-PPCZ-013 | Rev. 1 | PPC Zimbabwe Operations</div>
+        </div>
+
+        <!-- Main Action Cards — slightly increased spacing and sizing -->
+        <div class="cards-section">
+            <!-- Submit Report Card -->
+            <div class="card" onclick="window.location.href='/reporter/'">
+                <div class="card-icon">📝</div>
+                <h2>Report an Incident</h2>
+                <p>Submit a new near miss report. Describe what happened, what you observed, and how it occurred. All reports will be reviewed by your supervisor.</p>
+                <div class="card-btn">Submit Report →</div>
+            </div>
+
+            <!-- Login Card -->
+            <div class="card" onclick="window.location.href='/login/'">
+                <div class="card-icon">🔐</div>
+                <h2>System Login</h2>
+                <p>Access your account to review, approve, or manage near miss reports. Available for supervisors and administrators.</p>
+                <div class="card-btn">Login →</div>
+            </div>
+        </div>
+
+        <!-- Footer — comfortable, readable -->
+        <div class="footer">
+            <p>📍 PPC Cements Zimbabwe | 📄 IMS-FM-PPCZ-013 Rev. 1</p>
+            <p>Quality Cement | Safety First | Building Zimbabwe's Future</p>
+            <p>© 2024 PPC Cements. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        // Smooth hover effects for cards (refined)
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Keyboard navigation (1 = Report, 2 = Login)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '1') {
+                window.location.href = '/reporter/';
+            } else if (e.key === '2') {
+                window.location.href = '/login/';
+            }
+        });
+    </script>
+</body>
+</html>
